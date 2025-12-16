@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSP Report Monitor</title>
+
+    <!--
+    Simulated Content Security Policy (CSP)
+    Policy:
+    - script-src 'self'
+    - No inline scripts allowed
+    - No external scripts from untrusted sources
+    -->
+
+</head>
+<body>
+
+    <h2>Content Security Policy (CSP) Report Monitor</h2>
+    <p>Open the browser console to view CSP violation reports.</p>
+
+    <!-- ===== CSP VIOLATION: Inline Script ===== -->
+    <script>
+        console.log("Inline script executed (this violates CSP)");
+    </script>
+
+    <!-- ===== CSP VIOLATION: External Script ===== -->
+    <script src="https://evil-site.com/malicious.js"></script>
+
+    <!-- ===== CSP REPORT MONITOR (Simulation) ===== -->
+    <script>
+        function reportViolation(type, description) {
+            console.log("[CSP VIOLATION]", type + ":", description);
+        }
+
+        reportViolation(
+            "Inline Script",
+            "Inline scripts are blocked by the simulated CSP policy"
+        );
+
+        reportViolation(
+            "External Script",
+            "Script loaded from an untrusted external source"
+        );
+    </script>
+
+</body>
+</html>
